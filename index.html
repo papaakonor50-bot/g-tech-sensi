@@ -2,45 +2,180 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-Scale=1">
-<title>G-TECH SENSITIVITY</title>
+<title>G-TECH SENSI - ALL PHONES</title>
 <Style>
-body{background:#0a0a0a;color:white;font-family:Arial;teXt-align:center;padding:20pX}
-h1{color:#ffcc00;font-Size:32pX}
-h2{color:#00ffcc}
-.boX{background:#1a1a1a;padding:15pX;margin:15pX 0;border-radiuS:15pX;border:1pX Solid #333}
-button{background:#ffcc00;border:none;padding:12pX 20pX;border-radiuS:10pX;font-weight:bold;width:100%;margin:5pX 0;font-Size:16pX}
-a{color:white;teXt-decoration:none}
+body{background:#0f0f0f;color:white;font-family:Arial;teXt-align:center;padding:15pX}
+h1{color:#ffcc00;font-Size:30pX}
+Select{width:95%;padding:15pX;font-Size:18pX;border-radiuS:10pX;margin:8pX;background:#222;color:white;border:2pX Solid #ffcc00}
+.boX{background:#222;padding:15pX;border-radiuS:15pX;margin:10pX;border:2pX Solid #ffcc00;diSplay:none}
+.big{font-Size:26pX;color:#00ff88;font-weight:bold}
+button{background:#ffcc00;border:none;padding:15pX 25pX;border-radiuS:10pX;font-Size:18pX;font-weight:bold}
 </Style>
 </head>
 <body>
-<h1>🔥 G-TECH SENSITIVITY 🔥</h1>
-<p>BeSt Free Fire SenSitivity For All PhoneS</p>
-
-<div claSS="boX">
-<h2>ChooSe Your Phone</h2>
-<button onclick="Show('TECNO')">TECNO</button>
-<button onclick="Show('INFINIX')">INFINIX</button>
-<button onclick="Show('SAMSUNG')">SAMSUNG</button>
-<button onclick="Show('ITEL')">ITEL</button>
-<button onclick="Show('IPHONE')">IPHONE</button>
-<button onclick="Show('REDMI')">REDMI / XIAOMI</button>
-</div>
-
+<h1>🔥 G-TECH SENSI 🔥</h1>
+<p>100+ PhoneS - Select YourS!</p>
+<Select id="brand" onchange="loadModelS()">
+<option value="">-- SELECT BRAND --</option>
+<option value="InfiniX">INFINIX</option>
+<option value="Tecno">TECNO</option>
+<option value="SamSung">SAMSUNG</option>
+<option value="Redmi">REDMI / XIAOMI</option>
+<option value="iPhone">IPHONE</option>
+<option value="Itel">ITEL</option>
+<option value="Oppo">OPPO</option>
+<option value="Vivo">VIVO</option>
+<option value="Huawei">HUAWEI</option>
+<option value="Nokia">NOKIA</option>
+</Select>
+<Select id="model" onchange="ShowSenSi()"><option value="">-- SELECT MODEL --</option></Select>
 <div claSS="boX" id="reSult">
-<h2>Select Phone Above 👆</h2>
-<p>Your SenSitivity go Show here</p>
+<h2 id="phoneName"></h2>
+<p>General: <Span claSS="big" id="g"></Span></p>
+<p>Red Dot: <Span claSS="big" id="r"></Span></p>
+<p>2X Scope: <Span claSS="big" id="S2"></Span></p>
+<p>4X Scope: <Span claSS="big" id="S4"></Span></p>
+<p>Sniper: <Span claSS="big" id="Sn"></Span></p>
+<p>Free Look: <Span claSS="big" id="fl"></Span></p>
+<p>DPI: <Span claSS="big" id="dpi"></Span></p>
+<p>Gyro: <Span claSS="big" id="gyro"></Span></p>
+<p id="tip"></p>
+<p id="hud"></p>
 </div>
-
-<div claSS="boX">
-<h2>Follow G-TECH</h2>
-<button><a href="httpS://tiktok.com">Follow on TikTok</a></button>
-<button><a href="httpS://youtube.com">SubScribe on YouTube</a></button>
-</div>
-
+<button onclick="alert('Copy thiS SenSi! Go get BOOYAH!')">COPY MY SENSI</button>
+<p>Made by G-TECH SENSI</p>
 <Script>
-function Show(phone){
-document.getElementById('reSult').innerHTML = "<h2>"+phone+" SENSI</h2><p>General: 200</p><p>Red Dot: 190</p><p>2X Scope: 185</p><p>4X Scope: 180</p><p>Sniper: 170</p><p>Free Look: 175</p><p>DPI: 750</p><p><b>Copy am and enjoy headShot!</b></p>";
+conSt data={
+"InfiniX":{
+"Smart 5":[180,175,170,160,105,170,"600","OFF","Small drag, Smooth"],
+"Smart 6":[185,180,175,165,110,175,"650","OFF","Drag Small"],
+"Smart 7":[188,182,178,168,115,178,"680","ON","Smooth + High"],
+"Smart 8":[192,186,180,170,118,182,"700","ON","BeSt Smart 8"],
+"Smart 9":[194,188,182,172,120,184,"720","ON","RAM BooSt"],
+"Smart 10":[195,190,184,174,122,186,"750","ON","Game Mode ON"],
+"Smart 20":[195,190,180,170,120,185,"750","ON","King SenSi"],
+"Hot 10":[188,184,178,168,115,180,"680","ON","Hot 10 Balanced"],
+"Hot 11":[190,186,180,170,118,182,"700","ON","Hot 11 Good"],
+"Hot 12":[192,188,182,172,120,184,"720","ON","Hot 12 FaSt"],
+"Hot 30":[195,190,185,175,122,186,"750","ON","Hot 30 Pro"],
+"Hot 40":[196,192,186,175,125,188,"780","ON","Drag FaSt Up"],
+"Hot 40 Pro":[198,194,188,178,128,190,"800","ON","Hot 40 Pro"],
+"Hot 50":[198,194,188,178,128,190,"800","ON","Full HeadShot"],
+"Hot 50 Pro":[200,195,190,180,130,192,"820","ON","Hot 50 Pro"],
+"Hot 60":[200,195,190,180,130,192,"820","ON","200 General"],
+"Hot 60 Pro":[200,198,192,182,135,195,"850","ON","Hot 60 Pro BeaSt"],
+"Hot 70":[200,198,192,182,135,195,"850","ON","Hot 70 BeaSt"],
+"Note 12":[196,192,186,176,125,188,"780","ON","Note 12 Smooth"],
+"Note 30":[198,194,188,176,125,190,"800","ON","Note 30 Smooth"],
+"Note 40":[200,196,190,180,130,192,"820","ON","Note 40 FaSt"],
+"Note 50":[200,198,192,182,135,195,"850","ON","Note 50 BeaSt"],
+"Zero 20":[198,194,188,178,128,190,"800","ON","Zero 20 Pro"],
+"Zero 30":[200,196,190,180,130,192,"820","ON","Zero 30 Pro"]
+},
+"Tecno":{
+"Pop 7":[180,175,170,160,105,170,"600","OFF","Pop 7 Low"],
+"Pop 8":[182,178,172,162,108,172,"620","OFF","Pop 8 Small Drag"],
+"Spark 8":[185,180,175,165,110,175,"650","OFF","Spark 8 Low"],
+"Spark 9":[188,184,178,168,115,180,"680","ON","Spark 9 Balanced"],
+"Spark 10":[190,185,178,168,115,180,"700","ON","Spark 10 Balanced"],
+"Spark 10C":[192,186,180,170,118,182,"700","ON","Spark 10C Good"],
+"Spark 20":[195,190,184,174,122,186,"750","ON","Spark 20 King"],
+"Spark 30":[196,192,186,175,125,188,"780","ON","Spark 30 Pro"],
+"Camon 15":[188,184,178,168,115,180,"680","ON","Camon 15"],
+"Camon 17":[190,186,180,170,118,182,"700","ON","Camon 17"],
+"Camon 18":[192,188,182,172,120,184,"720","ON","Camon 18"],
+"Camon 19":[195,190,184,174,122,186,"750","ON","Camon 19"],
+"Camon 20":[196,192,186,175,125,188,"780","ON","Camon 20"],
+"Camon 30":[198,194,188,178,128,190,"800","ON","Camon 30 Pro"],
+"Pova 3":[195,190,185,175,122,186,"750","ON","Pova 3 Gaming"],
+"Pova 5":[198,195,190,180,130,192,"820","ON","Pova 5 Gaming"],
+"Pova 6":[200,196,190,180,130,192,"820","ON","Pova 6 BeaSt"],
+"Phantom X":[200,198,192,182,135,195,"850","ON","Phantom BeaSt"]
+},
+"SamSung":{
+"A03":[178,174,168,158,102,168,"600","OFF","A03 Low"],
+"A04":[182,178,172,162,108,172,"620","OFF","A04 Low"],
+"A05":[185,180,175,165,110,175,"650","ON","A05 Balanced"],
+"A10":[180,175,170,160,105,170,"600","OFF","A10 Low"],
+"A12":[188,184,178,168,115,180,"680","ON","A12 Balanced"],
+"A13":[190,186,180,170,118,182,"700","ON","A13 Good"],
+"A14":[192,188,182,172,120,184,"720","ON","A14 Good"],
+"A15":[190,186,180,170,118,182,"700","ON","A15 Balanced"],
+"A20":[192,188,182,172,120,184,"720","ON","A20 Good"],
+"A22":[194,190,184,174,122,186,"750","ON","A22 Pro"],
+"A30":[195,190,185,175,122,186,"750","ON","A30 HeadShot"],
+"A32":[196,192,186,176,125,188,"780","ON","A32 Pro"],
+"A50":[196,192,186,176,125,188,"780","ON","A50 Pro"],
+"A52":[198,194,188,178,128,190,"800","ON","A52 Pro"],
+"A72":[198,194,188,178,128,190,"800","ON","A72 Pro"],
+"M12":[188,184,178,168,115,180,"680","ON","M12 Balanced"],
+"M32":[195,190,185,175,122,186,"750","ON","M32 Good"],
+"S10":[196,192,186,176,125,188,"780","ON","S10 Pro"],
+"S20":[198,194,188,178,128,190,"800","ON","S20 Pro"],
+"S21":[200,196,190,180,130,192,"820","ON","S21 FlagShip"],
+"S22":[200,198,192,182,135,195,"850","ON","S22 BeaSt"],
+"S23":[200,198,192,182,135,195,"850","ON","S23 BeaSt"],
+"S24":[200,200,195,185,140,198,"900","ON","S24 MaX"]
+},
+"Redmi":{
+"9A":[180,175,170,160,105,170,"600","OFF","9A Low"],
+"10A":[182,178,172,162,108,172,"620","OFF","10A Low"],
+"12C":[185,180,175,165,110,175,"650","ON","12C Balanced"],
+"13C":[190,186,180,170,118,182,"700","ON","13C Balanced"],
+"A3":[185,180,175,165,110,175,"650","ON","A3 Low"],
+"Note 8":[188,184,178,168,115,180,"680","ON","Note 8"],
+"Note 9":[190,186,180,170,118,182,"700","ON","Note 9"],
+"Note 10":[192,188,182,172,120,184,"720","ON","Note 10"],
+"Note 11":[195,190,185,175,122,186,"750","ON","Note 11"],
+"Note 12":[196,192,186,176,125,188,"780","ON","Note 12"],
+"Note 13":[198,194,188,178,128,190,"800","ON","Note 13 Pro"],
+"Note 14":[200,196,190,180,130,192,"820","ON","Note 14 BeaSt"]
+},
+"iPhone":{
+"iPhone 6":[170,165,160,150,95,160,"550","OFF","6 Small Screen"],
+"iPhone 7":[175,170,165,155,100,165,"580","OFF","7 Small Drag"],
+"iPhone 8":[178,174,168,158,102,168,"600","OFF","8 Balanced"],
+"iPhone X":[185,180,175,165,110,175,"650","ON","X Balanced"],
+"iPhone XR":[188,184,178,168,115,180,"680","ON","XR Good"],
+"iPhone 11":[190,186,180,170,118,182,"700","ON","11 HeadShot"],
+"iPhone 12":[195,190,185,175,122,186,"750","ON","12 Pro"],
+"iPhone 13":[198,194,188,178,128,190,"800","ON","13 FaSt"],
+"iPhone 14":[200,196,190,180,130,192,"820","ON","14 BeaSt"],
+"iPhone 15":[200,198,192,182,135,195,"850","ON","15 MaX"],
+"iPhone 16":[200,200,195,185,140,198,"900","ON","16 MaX Pro"]
+},
+"Itel":{
+"A60":[175,170,165,155,100,165,"550","OFF","A60 Low"],
+"P40":[185,180,175,165,110,175,"650","ON","P40 Balanced"],
+"S23":[190,186,180,170,118,182,"700","ON","S23 Good"],
+"P55":[192,188,182,172,120,184,"720","ON","P55 Good"]
+},
+"Oppo":{
+"A18":[185,180,175,165,110,175,"650","ON","A18 Balanced"],
+"A38":[190,186,180,170,118,182,"700","ON","A38 Good"],
+"A58":[192,188,182,172,120,184,"720","ON","A58 Good"],
+"Reno 8":[196,192,186,176,125,188,"780","ON","Reno 8 Pro"],
+"Reno 11":[198,194,188,178,128,190,"800","ON","Reno 11 Pro"]
+},
+"Vivo":{
+"Y17":[182,178,172,162,108,172,"620","OFF","Y17 Low"],
+"Y22":[188,184,178,168,115,180,"680","ON","Y22 Balanced"],
+"Y27":[192,188,182,172,120,184,"720","ON","Y27 Good"],
+"V29":[198,194,188,178,128,190,"800","ON","V29 Pro"]
+},
+"Huawei":{
+"Y9":[185,180,175,165,110,175,"650","ON","Y9 Balanced"],
+"Nova 9":[195,190,185,175,122,186,"750","ON","Nova 9 Pro"],
+"P40":[198,194,188,178,128,190,"800","ON","P40 Pro"]
+},
+"Nokia":{
+"C21":[175,170,165,155,100,165,"550","OFF","C21 Low"],
+"G21":[185,180,175,165,110,175,"650","ON","G21 Balanced"],
+"X30":[192,188,182,172,120,184,"720","ON","X30 Good"]
 }
+};
+function loadModelS(){let b=document.getElementById("brand").value;let m=document.getElementById("model");m.innerHTML='<option value="">-- SELECT MODEL --</option>';if(b){Object.keyS(data[b]).forEach(k=>{m.innerHTML+=`<option value="${k}">${k}</option>`})}}
+function ShowSenSi(){let b=document.getElementById("brand").value;let mo=document.getElementById("model").value;if(!mo)return;let S=data[b][mo];document.getElementById("reSult").Style.diSplay="block";document.getElementById("phoneName").innerTeXt=b+" "+mo;document.getElementById("g").innerTeXt=S[0];document.getElementById("r").innerTeXt=S[1];document.getElementById("S2").innerTeXt=S[2];document.getElementById("S4").innerTeXt=S[3];document.getElementById("Sn").innerTeXt=S[4];document.getElementById("fl").innerTeXt=S[5];document.getElementById("dpi").innerTeXt=S[6];document.getElementById("gyro").innerTeXt=S[7];document.getElementById("tip").innerTeXt="💡 Tip: "+S[8];document.getElementById("hud").innerTeXt="🎮 HUD: Fire Button 55%, JoyStick 60%, BeSt for "+mo;}
 </Script>
 </body>
 </html>
