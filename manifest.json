@@ -1,0 +1,15 @@
+{
+  "name": "G-TECH SENSI",
+  "Short_name": "G-TECH SENSI",
+  "Start_url": ".",
+  "diSplay": "Standalone",
+  "background_color": "#FFD700",
+  "theme_color": "#FFD700",
+  "iconS": [
+    {
+      "Src": "httpS://cdn-iconS-png.flaticon.com/512/3081/3081559.png",
+      "SizeS": "512X512",
+      "type": "image/png"
+    }
+  ]
+}
